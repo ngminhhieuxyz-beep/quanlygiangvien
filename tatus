@@ -1,0 +1,66 @@
+[1mdiff --git a/routes/web.php b/routes/web.php[m
+[1mindex 748b5c1..23cb3be 100644[m
+[1m--- a/routes/web.php[m
+[1m+++ b/routes/web.php[m
+[36m@@ -1,39 +1,38 @@[m
+[31m-[m
+ <?php[m
+[31m-[m
+[32m+[m[41m [m
+ use Illuminate\Support\Facades\Route;[m
+[31m-[m
+[31m-// Route trang chủ[m
+[32m+[m[41m [m
+[32m+[m[32m// Route trả về view, đặt tên là home[m
+ Route::get('/', function () {[m
+     return view('welcome');[m
+ })->name('home');[m
+[31m-[m
+[31m-// Route giới thiệu[m
+[32m+[m[41m [m
+[32m+[m[32m// Route trả về chuỗi văn bản, đặt tên là about[m
+ Route::get('/gioi-thieu', function () {[m
+     return 'Hệ thống quản lý giảng viên - Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội';[m
+ })->name('about');[m
+[31m-[m
+[31m-// Tham số bắt buộc: mã giảng viên[m
+[32m+[m[41m [m
+[32m+[m[32m// Tham số bắt buộc {ma}: chỉ nhận mã dạng GV + 3 chữ số, ví dụ GV001[m
+ Route::get('/giang-vien/{ma}', function ($ma) {[m
+     return 'Thông tin giảng viên có mã: ' . $ma;[m
+ })->where('ma', 'GV[0-9]{3}')->name('giangvien.ma');[m
+[31m-[m
+[31m-// Tham số tùy chọn: tên[m
+[32m+[m[41m [m
+[32m+[m[32m// Tham số tùy chọn {ten?}: phải có giá trị mặc định cho biến $ten[m
+ Route::get('/xin-chao/{ten?}', function ($ten = 'thầy cô') {[m
+     return 'Xin chào ' . $ten . '! Chào mừng đến với Hệ thống quản lý giảng viên.';[m
+[31m-})->where('ten', '[A-Za-z]+')->name('xinchao');[m
+[31m-[m
+[31m-// Sinh đường dẫn từ tên route[m
+[32m+[m[32m})->name('xinchao');[m
+[32m+[m[41m [m
+[32m+[m[32m// Sinh đường dẫn từ tên route bằng hàm route()[m
+ Route::get('/lien-ket', function () {[m
+     $html = '<h3>Danh sách liên kết sinh bằng hàm route()</h3>';[m
+[31m-[m
+[31m-    $html .= '<p><a href="' . route('home') . '">Trang chủ</a></p>';[m
+[31m-[m
+[31m-    $html .= '<p><a href="' . route('about') . '">Giới thiệu</a></p>';[m
+[31m-[m
+[31m-    $html .= '<p><a href="' . route('giangvien.ma', ['ma' => 'GV001']) . '">Giảng viên GV001</a></p>';[m
+[31m-[m
+[31m-    $html .= '<p><a href="' . route('xinchao', ['ten' => 'Hoa']) . '">Chào cô Hoa</a></p>';[m
+[31m-[m
+[32m+[m[32m    $html .= '<p><a href="' . route('home') . '">Trang chủ</a>: ' . route('home') . '</p>';[m
+[32m+[m[32m    $html .= '<p><a href="' . route('about') . '">Giới thiệu</a>: ' . route('about') . '</p>';[m
+[32m+[m[32m    $html .= '<p><a href="' . route('giangvien.ma', ['ma' => 'GV001']) . '">Giảng viên GV001</a>: ' . route('giangvien.ma', ['ma' => 'GV001']) . '</p>';[m
+[32m+[m[32m    $html .= '<p><a href="' . route('xinchao', ['ten' => 'Hà']) . '">Chào cô Hà</a>: ' . route('xinchao', ['ten' => 'Hà']) . '</p>';[m
+     return $html;[m
+[31m-})->name('links');[m
+[32m+[m[32m})->name('lien-ket');[m
+[32m+[m[41m [m
+[32m+[m[32m// Trang liên hệ: thêm ở nhánh feature/trang-lien-he (Bài tập 6)[m
+[32m+[m[32mRoute::get('/lien-he', function () {[m
+[32m+[m[32m    return 'Liên hệ: Khoa Công nghệ thông tin - Trường Cao đẳng nghề Bách khoa Hà Nội - Email: cntt@hactech.edu.vn';[m
+[32m+[m[32m})->name('lienhe');[m
